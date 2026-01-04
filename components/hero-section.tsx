@@ -36,29 +36,21 @@ export function HeroSection() {
 
       {/* Background glows */}
       <motion.div
-        className="absolute left-1/3 top-1/4 h-96 w-96 rounded-full radial-glow-indigo -z-5"
+        className="absolute left-[-10%] top-[-10%] h-[600px] w-[600px] rounded-full radial-glow-indigo opacity-20 blur-[120px] -z-5"
         animate={{
-          y: [0, 30, 0],
-          opacity: [0.5, 0.8, 0.5],
+          scale: [1, 1.2, 1],
+          opacity: [0.2, 0.3, 0.2],
         }}
-        transition={{
-          duration: 6,
-          repeat: Number.POSITIVE_INFINITY,
-          ease: "easeInOut",
-        }}
+        transition={{ duration: 10, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
       />
 
       <motion.div
-        className="absolute right-1/4 top-1/3 h-80 w-80 rounded-full radial-glow-cyan -z-5"
+        className="absolute right-[-5%] bottom-[-5%] h-[500px] w-[500px] rounded-full radial-glow-purple opacity-10 blur-[100px] -z-5"
         animate={{
-          y: [0, -40, 0],
-          opacity: [0.4, 0.7, 0.4],
+          scale: [1.2, 1, 1.2],
+          opacity: [0.1, 0.2, 0.1],
         }}
-        transition={{
-          duration: 8,
-          repeat: Number.POSITIVE_INFINITY,
-          ease: "easeInOut",
-        }}
+        transition={{ duration: 12, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
       />
 
       {/* Main content */}
@@ -71,9 +63,13 @@ export function HeroSection() {
         <div className="text-center max-w-4xl mx-auto">
           {/* Headline */}
           <motion.div variants={itemVariants} className="mb-6">
-            <h1 className="text-6xl md:text-8xl font-bold tracking-tighter leading-tight mb-4">
-              <span className="block text-foreground">Syed Muksid</span>
-              <span className="block text-foreground">Ali B</span>
+            <h1 className="text-6xl md:text-8xl font-bold tracking-tighter leading-tight mb-4 select-none">
+              <span className="block bg-gradient-to-b from-white via-zinc-200 to-zinc-500 bg-clip-text text-transparent filter drop-shadow-[0_0_1px_rgba(0,0,0,1)] drop-shadow-[0_0_2px_rgba(0,0,0,1)] drop-shadow-[0_4px_8px_rgba(0,0,0,0.5)]">
+                Syed Muksid
+              </span>
+              <span className="block bg-gradient-to-b from-white via-zinc-200 to-zinc-500 bg-clip-text text-transparent filter drop-shadow-[0_0_1px_rgba(0,0,0,1)] drop-shadow-[0_0_2px_rgba(0,0,0,1)] drop-shadow-[0_4px_8px_rgba(0,0,0,0.5)]">
+                Ali B
+              </span>
             </h1>
           </motion.div>
 

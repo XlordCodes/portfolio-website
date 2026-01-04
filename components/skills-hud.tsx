@@ -51,7 +51,7 @@ export function SkillsHUD({ categories }: SkillsHUDProps) {
   }
 
   return (
-    <section className="relative min-h-screen w-full py-20 px-4 flex items-center">
+    <section className="relative min-h-screen w-full py-32 px-4 flex items-center">
       {/* Background glow */}
       <div className="absolute inset-0 -z-10">
         <motion.div
@@ -76,9 +76,12 @@ export function SkillsHUD({ categories }: SkillsHUDProps) {
         viewport={{ once: true, margin: "-100px" }}
       >
         {/* Section title */}
-        <motion.div variants={categoryVariants} className="mb-16">
-          <p className="text-sm text-accent-cyan font-light tracking-widest uppercase mb-4">Technical Arsenal</p>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight">The Engine</h2>
+        <motion.div variants={categoryVariants} className="mb-20">
+          <div className="flex items-center gap-4 mb-6">
+            <div className="h-px w-12 bg-accent-cyan" />
+            <p className="text-sm text-accent-cyan font-medium tracking-[0.3em] uppercase">Technical Arsenal</p>
+          </div>
+          <h2 className="text-5xl md:text-7xl font-bold tracking-tight text-white">The Engine</h2>
           <p className="text-base text-muted-foreground mt-4 max-w-2xl">
             A comprehensive suite of tools and technologies crafted to solve complex data science and AI challenges at
             scale.
@@ -86,18 +89,17 @@ export function SkillsHUD({ categories }: SkillsHUDProps) {
         </motion.div>
 
         {/* HUD Grid */}
-        <motion.div variants={containerVariants} className="space-y-6">
+        <motion.div variants={containerVariants} className="space-y-12">
           {categories.map((category, categoryIdx) => (
             <motion.div key={categoryIdx} variants={categoryVariants} className="group">
               {/* Category header */}
-              <div className="flex items-center gap-3 mb-4">
-                <div className="h-px flex-1 bg-gradient-to-r from-accent-indigo/50 to-transparent" />
-                <p className="text-sm font-light tracking-widest uppercase text-accent-indigo px-3">{category.name}</p>
-                <div className="h-px flex-1 bg-gradient-to-l from-accent-indigo/50 to-transparent" />
+              <div className="flex items-center gap-6 mb-8">
+                <p className="text-lg font-semibold tracking-wide text-white/90 whitespace-nowrap">{category.name}</p>
+                <div className="h-[1px] flex-1 bg-gradient-to-r from-white/10 to-transparent" />
               </div>
 
               {/* Skills grid */}
-              <motion.div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3" variants={containerVariants}>
+              <motion.div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" variants={containerVariants}>
                 {category.skills.map((skill, skillIdx) => (
                   <motion.div
                     key={skillIdx}
@@ -105,7 +107,7 @@ export function SkillsHUD({ categories }: SkillsHUDProps) {
                     className="group/skill"
                     whileHover={{ scale: 1.05 }}
                   >
-                    <div className="relative glass-effect rounded-lg px-4 py-3 text-center border border-accent-cyan/20 overflow-hidden transition-all duration-300 hover:border-accent-cyan/60 hover:bg-gradient-to-br hover:from-accent-indigo/5 hover:to-accent-cyan/5">
+                    <div className="relative bg-white/[0.03] backdrop-blur-md rounded-xl px-5 py-4 text-center border border-white/[0.05] overflow-hidden transition-all duration-500 hover:border-accent-cyan/40 hover:bg-white/[0.06] hover:shadow-[0_0_25px_rgba(0,240,255,0.1)]">
                       {/* Glow effect on hover */}
                       <motion.div
                         className="absolute inset-0 bg-gradient-to-r from-accent-indigo/20 to-accent-cyan/20 opacity-0 group-hover/skill:opacity-100 transition-opacity duration-300"

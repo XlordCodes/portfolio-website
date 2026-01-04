@@ -47,21 +47,10 @@ export function ProjectShowcase({
   }
 
   return (
-    <section className="relative min-h-screen w-full py-20 px-4 flex items-center">
+    <section className="relative min-h-screen w-full py-32 px-4 flex items-center">
       {/* Background glow */}
-      <div className="absolute inset-0 -z-10">
-        <motion.div
-          className="absolute right-0 top-1/2 h-96 w-96 rounded-full radial-glow-purple -z-5"
-          animate={{
-            y: [0, 50, 0],
-            opacity: [0.4, 0.6, 0.4],
-          }}
-          transition={{
-            duration: 7,
-            repeat: Number.POSITIVE_INFINITY,
-            ease: "easeInOut",
-          }}
-        />
+      <div className="absolute inset-0 -z-10 overflow-hidden">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.03)_0%,transparent_70%)]" />
       </div>
 
       <motion.div
@@ -80,13 +69,17 @@ export function ProjectShowcase({
         {/* Project card */}
         <motion.div
           variants={itemVariants}
-          className="glass-effect rounded-2xl overflow-hidden border border-accent-indigo/20"
-          whileHover={{ boxShadow: "0 0 60px rgba(99, 102, 241, 0.2)" }}
-          transition={{ duration: 0.3 }}
+          className="relative group glass-effect rounded-3xl overflow-hidden border border-white/[0.05] bg-white/[0.01]"
+          whileHover={{ y: -5 }}
+          transition={{ duration: 0.4 }}
         >
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
+          {/* Animated border beam effect */}
+          <div className="absolute inset-0 bg-gradient-to-r from-accent-indigo/0 via-accent-indigo/20 to-accent-indigo/0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out" />
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 relative z-10">
             {/* Image section */}
-            <div className="relative h-96 lg:h-auto min-h-96 bg-gradient-to-br from-accent-indigo/10 to-accent-purple/10 overflow-hidden group">
+            <div className="relative h-[450px] lg:h-auto overflow-hidden group">
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10 opacity-60" />
               {imageUrl ? (
                 <img
                   src={imageUrl || "/placeholder.svg"}
@@ -107,9 +100,11 @@ export function ProjectShowcase({
                         repeat: Number.POSITIVE_INFINITY,
                       }}
                     />
-                    <div className="relative bg-gradient-to-br from-accent-indigo/20 to-accent-purple/20 backdrop-blur-md px-8 py-12 rounded-lg border border-accent-cyan/20">
+                    <div className="relative bg-black/40 backdrop-blur-2xl px-10 py-16 rounded-2xl border border-white/10">
                       <div className="text-center">
-                        <div className="text-4xl font-bold text-accent-cyan mb-2">AI</div>
+                        <div className="text-5xl font-bold bg-gradient-to-br from-accent-cyan to-accent-indigo bg-clip-text text-transparent mb-2">
+                          AI
+                        </div>
                         <div className="text-sm text-muted-foreground">Data Science</div>
                         <div className="text-sm text-muted-foreground">Project</div>
                       </div>
