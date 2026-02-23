@@ -61,7 +61,7 @@ export function HeroSection() {
         animate="visible"
       >
         <div className="text-center max-w-4xl mx-auto">
-            {/* Headline */}
+          {/* Headline */}
           <motion.div variants={itemVariants} className="mb-6">
             <h1 className="text-6xl md:text-8xl font-bold tracking-tighter leading-tight mb-4 select-none">
               <span className="block bg-gradient-to-br from-zinc-100 via-zinc-400 to-zinc-500 bg-clip-text text-transparent pb-2">
@@ -71,7 +71,6 @@ export function HeroSection() {
                 Ali B
               </span>
             </h1>
-          </motion.div>
           </motion.div>
 
           {/* Sub-headline with glow */}
