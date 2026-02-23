@@ -64,10 +64,10 @@ export function HeroSection() {
           {/* Headline */}
           <motion.div variants={itemVariants} className="mb-6">
             <h1 className="text-6xl md:text-8xl font-bold tracking-tighter leading-tight mb-4 select-none">
-              <span className="block bg-gradient-to-b from-white via-zinc-200 to-zinc-500 bg-clip-text text-transparent filter drop-shadow-[0_0_1px_rgba(0,0,0,1)] drop-shadow-[0_0_2px_rgba(0,0,0,1)] drop-shadow-[0_4px_8px_rgba(0,0,0,0.5)]">
+              <span className="block bg-gradient-to-b from-white to-zinc-400 bg-clip-text text-transparent pb-2">
                 Syed Muksid
               </span>
-              <span className="block bg-gradient-to-b from-white via-zinc-200 to-zinc-500 bg-clip-text text-transparent filter drop-shadow-[0_0_1px_rgba(0,0,0,1)] drop-shadow-[0_0_2px_rgba(0,0,0,1)] drop-shadow-[0_4px_8px_rgba(0,0,0,0.5)]">
+              <span className="block bg-gradient-to-b from-white to-zinc-400 bg-clip-text text-transparent pb-2">
                 Ali B
               </span>
             </h1>
@@ -82,8 +82,8 @@ export function HeroSection() {
 
           {/* Tagline */}
           <motion.div variants={itemVariants} className="mb-12">
-            <p className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-              AI & Data Science Enthusiast bridging the gap between raw data and decisive action. Transforming complex
+            <p className="text-base md:text-lg text-zinc-400 leading-relaxed max-w-2xl mx-auto">
+              AI & Data Science Engineer bridging the gap between raw data and decisive action. Transforming complex
               patterns into elegant, scalable solutions.
             </p>
           </motion.div>
