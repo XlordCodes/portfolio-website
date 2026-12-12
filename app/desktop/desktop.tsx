@@ -2,10 +2,10 @@
 import {useEffect,useRef,useState,type PointerEvent as ReactPointer} from 'react';
 import {projects,profile} from '../projects';
 import Link from 'next/link';
-import {resumeUrl} from '../resume';
+import {resumeUrl,sdeResumeUrl} from '../resume';
 import {ContactLinks} from '../contact-links';
 const projectLabels: Record<string,string> = {'bio-nlp':'Nanopore correction','student-db-manager':'Student database','phishing-detection':'Phishing detection'};
-const baseEntries=[...projects.map(p=>({id:p.slug,label:p.title,kind:'folder'})),{id:'readme',label:'README.txt',kind:'file'},{id:'contact',label:'contact.txt',kind:'file'},{id:'resume',label:'resume_ds.pdf',kind:'file'},{id:'terminal',label:'Terminal',kind:'file'},{id:'system',label:'System info',kind:'file'},{id:'trash',label:'Recycle bin',kind:'file'}];
+const baseEntries=[...projects.map(p=>({id:p.slug,label:p.title,kind:'folder'})),{id:'readme',label:'README.txt',kind:'file'},{id:'contact',label:'contact.txt',kind:'file'},{id:'resume',label:'resume_ds.pdf',kind:'file'},{id:'resume-sde',label:'resume_sde.pdf',kind:'file'},{id:'terminal',label:'Terminal',kind:'file'},{id:'system',label:'System info',kind:'file'},{id:'trash',label:'Recycle bin',kind:'file'}];
 type WindowState={id:string;x:number;y:number;max:boolean};
 export default function Desktop(){
  const [windows,setWindows]=useState<WindowState[]>([]),[selected,setSelected]=useState<string|null>(null);
@@ -22,7 +22,7 @@ export default function Desktop(){
  const attempts=useRef(0),moveFocus=useRef<string|null>(null);
  const active=windows.at(-1)?.id;
  useEffect(()=>{if(active&&moveFocus.current===active){titles.current.get(active)?.focus();moveFocus.current=null;}},[active,windows]);
- function open(id:string,target:HTMLElement){if(id==='resume'){const link=document.createElement('a');link.href=resumeUrl;link.download='resume_ds.pdf';link.click();return;}opener.current.set(id,target); moveFocus.current=id;setWindows(ws=>{const saved=ws.find(w=>w.id===id);const offset=20*(ws.length%4);return [...ws.filter(w=>w.id!==id),saved??{id,x:Math.max(12,Math.min(264+offset,(surface.current?.clientWidth??600)-512)),y:46+offset,max:false}];});}
+ function open(id:string,target:HTMLElement){if(id==='resume'||id==='resume-sde'){const link=document.createElement('a');link.href=id==='resume'?resumeUrl:sdeResumeUrl;link.download=id==='resume'?'resume_ds.pdf':'resume_sde.pdf';link.click();return;}opener.current.set(id,target); moveFocus.current=id;setWindows(ws=>{const saved=ws.find(w=>w.id===id);const offset=20*(ws.length%4);return [...ws.filter(w=>w.id!==id),saved??{id,x:Math.max(12,Math.min(264+offset,(surface.current?.clientWidth??600)-512)),y:46+offset,max:false}];});}
  function close(id:string){if(windows.length===1&&!hits.current.sticky){hits.current.sticky=true;setSticky(true);}setWindows(ws=>ws.filter(w=>w.id!==id));requestAnimationFrame(()=>opener.current.get(id)?.focus());}
  function bringForward(id:string){setWindows(ws=>{const w=ws.find(item=>item.id===id);return !w||ws.at(-1)?.id===id?ws:[...ws.filter(item=>item.id!==id),w];});}
  function onDragStart(e:ReactPointer,w:WindowState){if(e.button!==0||w.max||(e.target as HTMLElement).closest('button'))return;const box=surface.current?.getBoundingClientRect();if(!box)return;drag.current={id:w.id,dx:e.clientX-box.left-w.x,dy:e.clientY-box.top-w.y,pointer:e.pointerId};e.currentTarget.setPointerCapture(e.pointerId);}
