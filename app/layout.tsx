@@ -1,54 +1,16 @@
-import type React from "react"
-// ... existing code ...
-import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
-import "./globals.css"
-
-const _geist = Geist({ subsets: ["latin"] })
-const _geistMono = Geist_Mono({ subsets: ["latin"] })
-
-// <CHANGE> Updated metadata for Syed Muksid Ali B portfolio
+import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
+import '@fontsource-variable/archivo/wght.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
+import './globals.css';
+const deploymentHost = process.env.VERCEL_ENV === 'production' ? process.env.VERCEL_PROJECT_PRODUCTION_URL : process.env.VERCEL_URL;
+const siteURL = process.env.SITE_URL || (deploymentHost ? `https://${deploymentHost}` : undefined);
 export const metadata: Metadata = {
-  title: "Syed Muksid Ali B | AI & Data Science",
-  description: "AI & Data Science Enthusiast. Architecting Intelligence from Complexity.",
-  generator: "v0.app",
-  icons: {
-    icon: [
-      {
-        url: "/icon-light-32x32.png",
-        media: "(prefers-color-scheme: light)",
-      },
-      {
-        url: "/icon-dark-32x32.png",
-        media: "(prefers-color-scheme: dark)",
-      },
-      {
-        url: "/icon.svg",
-        type: "image/svg+xml",
-      },
-    ],
-    apple: "/apple-icon.png",
-  },
-  viewport: {
-    width: "device-width",
-    initialScale: 1,
-    maximumScale: 1,
-    userScalable: false,
-  },
-}
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
-  return (
-    <html lang="en" className="dark">
-      <body className={`font-sans antialiased bg-background text-foreground`}>
-        {children}
-        <Analytics />
-      </body>
-    </html>
-  )
+ ...(siteURL ? {metadataBase:new URL(siteURL)} : {}),
+ title:{default:'Syed Muksid Ali B | Portfolio',template:'%s | Syed Muksid Ali B'},
+ description:'Projects by Syed Muksid Ali B: backend systems, machine learning and software prototypes.',
+ openGraph:{type:'website',title:'Syed Muksid Ali B | Portfolio',description:'Backend systems, machine learning and software prototypes.'},
+};
+export default function RootLayout({children}:{children:ReactNode}) {
+ return <html lang="en"><body><a className="skip" href="#main">Skip to main content</a>{children}</body></html>;
 }
