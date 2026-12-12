@@ -1,7 +1,7 @@
 name: Deploy portfolio to Pages
 on:
   push:
-    branches: [portfolio-desktop]
+    branches: [main]
 permissions:
   contents: read
   pages: write
@@ -22,8 +22,6 @@ jobs:
           node-version: 22
           cache: npm
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - run: npm ci
       - run: npm run build
         env:
