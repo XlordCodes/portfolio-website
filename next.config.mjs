@@ -1,6 +1,8 @@
+const basePath = process.env.SITE_BASE_PATH ?? '/portfolio-website';
 export default {
   poweredByHeader: false,
   output: 'export',
   trailingSlash: true,
-  basePath: process.env.SITE_BASE_PATH ?? '/portfolio-website',
+  basePath,
+  env: { NEXT_PUBLIC_SITE_BASE_PATH: basePath },
 };
