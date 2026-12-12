@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function NotFound(){return <main id="main" className="frame case"><header className="topline mono"><Link href="/">← Portfolio</Link><span>404</span></header><div className="intro case-intro"><div><p className="kicker">Not found</p><h1>Page not found</h1><p className="role">This address doesn’t lead to a project. Try the project index.</p></div></div><div className="footer"><Link href="/classic">Browse all projects →</Link></div></main>;}

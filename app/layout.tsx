@@ -11,5 +11,5 @@ export const metadata: Metadata = {
  openGraph:{type:'website',title:'Syed Muksid Ali B | Portfolio',description:'Backend systems, machine learning and software prototypes.'},
 };
 export default function RootLayout({children}:{children:ReactNode}) {
- return <html lang="en"><body><a className="skip" href="#main">Skip to main content</a>{children}</body></html>;
+ return <html lang="en"><head><meta httpEquiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'" /><meta name="referrer" content="strict-origin-when-cross-origin" /></head><body><a className="skip" href="#main">Skip to main content</a>{children}</body></html>;
 }
