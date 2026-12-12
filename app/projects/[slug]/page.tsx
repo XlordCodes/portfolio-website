@@ -12,5 +12,5 @@ export default async function Project({params}:Params){
  <dl className={'metric' in p ? "case-facts" : "case-facts no-metric"}><div><dt>Status</dt><dd>{p.status}</dd></div><div><dt>Stack</dt><dd>{p.stack}</dd></div>{'metric' in p && <div><dt>At a glance</dt><dd>{p.metric}</dd></div>}</dl>
  <section className="case-section"><h2>What it does</h2><p>{p.detail}</p></section>
  {'note' in p && <section className="case-section"><h2>Project notes</h2><p>{p.note}</p></section>}
- <div className="footer"><Link href="/classic">← All projects</Link><a href={`https://github.com/XlordCodes/${p.repo}`}>View source <span aria-hidden>↗</span></a></div></main>;
+ <div className="footer"><Link href="/classic">← All projects</Link>{'repo' in p ? <a href={`https://github.com/XlordCodes/${p.repo}`}>View source <span aria-hidden>↗</span></a> : <span className="mono">Source not public</span>}</div></main>;
 }
