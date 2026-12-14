@@ -28,7 +28,7 @@ export default function Desktop(){
  function onDragStart(e:ReactPointer,w:WindowState){if(e.button!==0||w.max||(e.target as HTMLElement).closest('button'))return;const box=surface.current?.getBoundingClientRect();if(!box)return;drag.current={id:w.id,dx:e.clientX-box.left-w.x,dy:e.clientY-box.top-w.y,pointer:e.pointerId};e.currentTarget.setPointerCapture(e.pointerId);}
  function onDragMove(e:ReactPointer){const d=drag.current,box=surface.current?.getBoundingClientRect();if(!d||!box||d.pointer!==e.pointerId)return;const width=(e.currentTarget.parentElement?.clientWidth??0),height=(e.currentTarget.parentElement?.clientHeight??0);const x=Math.max(0,Math.min(box.width-width,e.clientX-box.left-d.dx)),y=Math.max(40,Math.min(box.height-height-36,e.clientY-box.top-d.dy));setWindows(ws=>ws.map(w=>w.id===d.id?{...w,x,y}:w));}
  function onDragEnd(e:ReactPointer){if(drag.current?.pointer===e.pointerId)drag.current=null;}
- function rebuke(){if(attempts.current>=2)return;if(attempts.current++===0)setNotice('That is the only copy. I would rather you did not.');else setSticky(true);}
+ function rebuke(){if(attempts.current>=2)return;if(attempts.current++===0)setNotice('That is the only copy. I would rather you did not.');else {setNotice('');setSticky(true);}}
  function showMenu(x:number,y:number){setMenu({x:Math.max(0,Math.min(x,(surface.current?.clientWidth??600)-166)),y:Math.max(41,Math.min(y,(surface.current?.clientHeight??450)-192))});}
  function closeMenu(){setMenu(null);surface.current?.focus();}
  function refresh(){closeMenu();if(Date.now()-hits.current.refresh<2000)return;hits.current.refresh=Date.now();setFlicker(true);window.setTimeout(()=>setFlicker(false),140);}
