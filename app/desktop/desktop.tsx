@@ -12,7 +12,7 @@ export default function Desktop(){
  const [notice,setNotice]=useState(''),[all,setAll]=useState(false),[extra,setExtra]=useState(0),[sticky,setSticky]=useState(false),[flicker,setFlicker]=useState(false),[idle,setIdle]=useState(false),[time,setTime]=useState('');
  const [menu,setMenu]=useState<{x:number;y:number}|null>(null);
  const [command,setCommand]=useState(''),[terminal,setTerminal]=useState<string[]>([]);
- const hits=useRef({merge:false,sticky:false,refresh:0}),menuFirst=useRef<HTMLButtonElement>(null),iconDrag=useRef<string|null>(null);
+ const hits=useRef({merge:false,refresh:0}),menuFirst=useRef<HTMLButtonElement>(null),iconDrag=useRef<string|null>(null);
  const entries=[...baseEntries,...Array.from({length:extra},(_,i)=>({id:`empty-${i}`,label:i?`untitled folder ${i+1}`:'untitled folder',kind:'empty'}))];
  useEffect(()=>{if(menu)menuFirst.current?.focus();},[menu]);
  useEffect(()=>{let timer:number;const enabled=()=>matchMedia('(min-width:768px) and (min-height:526px) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches;const reset=()=>{setIdle(false);clearTimeout(timer);if(!document.hidden&&enabled())timer=window.setTimeout(()=>setIdle(true),45000);};const events=['pointermove','pointerdown','keydown','visibilitychange'];events.forEach(k=>document.addEventListener(k,reset));reset();return()=>{events.forEach(k=>document.removeEventListener(k,reset));clearTimeout(timer);};},[]);
@@ -23,12 +23,12 @@ export default function Desktop(){
  const active=windows.at(-1)?.id;
  useEffect(()=>{if(active&&moveFocus.current===active){titles.current.get(active)?.focus();moveFocus.current=null;}},[active,windows]);
  function open(id:string,target:HTMLElement){if(id==='resume'||id==='resume-sde'){const link=document.createElement('a');link.href=id==='resume'?resumeUrl:sdeResumeUrl;link.download=id==='resume'?'resume_ds.pdf':'resume_sde.pdf';link.click();return;}opener.current.set(id,target); moveFocus.current=id;setWindows(ws=>{const saved=ws.find(w=>w.id===id);const offset=20*(ws.length%4);return [...ws.filter(w=>w.id!==id),saved??{id,x:Math.max(12,Math.min(264+offset,(surface.current?.clientWidth??600)-512)),y:46+offset,max:false}];});}
- function close(id:string){if(windows.length===1&&!hits.current.sticky){hits.current.sticky=true;setSticky(true);}setWindows(ws=>ws.filter(w=>w.id!==id));requestAnimationFrame(()=>opener.current.get(id)?.focus());}
+ function close(id:string){setWindows(ws=>ws.filter(w=>w.id!==id));requestAnimationFrame(()=>opener.current.get(id)?.focus());}
  function bringForward(id:string){setWindows(ws=>{const w=ws.find(item=>item.id===id);return !w||ws.at(-1)?.id===id?ws:[...ws.filter(item=>item.id!==id),w];});}
  function onDragStart(e:ReactPointer,w:WindowState){if(e.button!==0||w.max||(e.target as HTMLElement).closest('button'))return;const box=surface.current?.getBoundingClientRect();if(!box)return;drag.current={id:w.id,dx:e.clientX-box.left-w.x,dy:e.clientY-box.top-w.y,pointer:e.pointerId};e.currentTarget.setPointerCapture(e.pointerId);}
  function onDragMove(e:ReactPointer){const d=drag.current,box=surface.current?.getBoundingClientRect();if(!d||!box||d.pointer!==e.pointerId)return;const width=(e.currentTarget.parentElement?.clientWidth??0),height=(e.currentTarget.parentElement?.clientHeight??0);const x=Math.max(0,Math.min(box.width-width,e.clientX-box.left-d.dx)),y=Math.max(40,Math.min(box.height-height-36,e.clientY-box.top-d.dy));setWindows(ws=>ws.map(w=>w.id===d.id?{...w,x,y}:w));}
  function onDragEnd(e:ReactPointer){if(drag.current?.pointer===e.pointerId)drag.current=null;}
- function rebuke(){if(attempts.current>=2)return;setNotice(attempts.current++===0?'That is the only copy. I would rather you did not.':'Still no.');}
+ function rebuke(){if(attempts.current>=2)return;if(attempts.current++===0)setNotice('That is the only copy. I would rather you did not.');else setSticky(true);}
  function showMenu(x:number,y:number){setMenu({x:Math.max(0,Math.min(x,(surface.current?.clientWidth??600)-166)),y:Math.max(41,Math.min(y,(surface.current?.clientHeight??450)-192))});}
  function closeMenu(){setMenu(null);surface.current?.focus();}
  function refresh(){closeMenu();if(Date.now()-hits.current.refresh<2000)return;hits.current.refresh=Date.now();setFlicker(true);window.setTimeout(()=>setFlicker(false),140);}
