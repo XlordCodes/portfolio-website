@@ -4,7 +4,7 @@ export type Project = {slug:string;title:string;kind:string;status:string;summar
 export const projects: Project[] = [
  {slug:'northstar-crm', title:'Northstar CRM', kind:'Backend systems', status:'Application', summary:'A CRM backend for contacts, customer messages and campaign delivery.', stack:'Python / FastAPI / PostgreSQL / Celery / Redis', detail:'The repository separates API requests from background jobs. It uses PostgreSQL for CRM records, Redis and Celery for work queues, and a React dashboard for the operator.', shots:[
   {file:'northstar-receivables', alt:'Finance screen showing the receivables summary and the invoice table', w:1000, h:625},
-  {file:'northstar-inbox', alt:'Inbox with a WhatsApp thread open beside the follow-up queue', w:1000, h:625},
+  {file:'northstar-inbox', alt:'Inbox with the follow-up filters above the thread list, the unpaid invoice first, and a WhatsApp conversation open beside it', w:1000, h:625},
   {file:'northstar-history', alt:'Money history panel listing a changed invoice total over the invoice sheet', w:1000, h:625},
   {file:'northstar-thread', alt:'An empty WhatsApp thread with the reply box disabled', w:1000, h:625},
  ]},
