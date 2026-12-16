@@ -1,6 +1,6 @@
 # Portfolio
 
-The classic index is server-rendered. `/classic` and `/` display the same six projects, with a static detail route for each entry. Project data live in `app/projects.ts` so the desktop can use the same content later.
+`/` opens the desktop at desktop width and falls back to the classic index on narrow screens, coarse pointers and reduced-motion settings. `/classic` and `/desktop` link straight to either view. All of them list the same six projects, with a static detail route for each entry. Project data live in `app/projects.ts`.
 
 Run `npm ci`, then `npm run dev`. Run `npm run build` before opening a pull request.
 

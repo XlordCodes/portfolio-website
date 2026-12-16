@@ -1,2 +1,2 @@
-import { ClassicView } from './classic-view';
-export default function Page(){return <ClassicView desktopLink/>;}
+import { DesktopShell } from './desktop/shell';
+export default function Page(){return <DesktopShell/>;}

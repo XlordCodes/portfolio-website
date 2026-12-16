@@ -4,3 +4,21 @@
 .case-facts.no-metric{grid-template-columns:1fr 3fr}.project-fact:empty{display:none}.project-arrow{grid-column:5}.intro h1{letter-spacing:-.047em}@media(max-width:740px){.project-arrow{grid-column:4}.case-facts.no-metric{grid-template-columns:1fr}}
 
 .topline>a{display:inline-flex;min-height:44px;align-items:center}.topline:has(>a){padding-bottom:2px}.project-link:focus-visible{outline-offset:-2px}.frame #work{scroll-margin-top:12px}
+
+.carousel{margin-top:28px}
+.carousel-track{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;border:1px solid var(--rule);background:#fff}
+.carousel-track::-webkit-scrollbar{display:none}
+.carousel-track:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+.carousel-slide{margin:0;flex:0 0 100%;scroll-snap-align:start;aspect-ratio:1000/625;overflow:hidden}
+.carousel-slide img{display:block;width:100%;height:100%;object-fit:cover}
+.carousel-controls{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:12px;margin-top:12px}
+.carousel-arrow{width:40px;height:40px;padding:0;display:grid;place-items:center;background:var(--cream);color:var(--ink);border:1px solid var(--ink);font:600 1rem var(--sans);cursor:pointer}
+.carousel-arrow:hover:not(:disabled){background:var(--ink);color:var(--cream)}
+.carousel-arrow:disabled{opacity:.35;cursor:default}
+.carousel-arrow:focus-visible,.carousel-dot:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.carousel-dots{display:flex;justify-content:center;gap:2px}
+.carousel-dot{width:34px;height:34px;padding:0;display:grid;place-items:center;background:none;border:0;cursor:pointer}
+.carousel-dot span{display:block;width:9px;height:9px;border:1px solid var(--violet)}
+.carousel-dot[aria-current=true] span{background:var(--violet)}
+.carousel-count{margin:0;color:var(--secondary);font-variant-numeric:tabular-nums}
+@media(max-width:740px){.carousel-arrow{width:44px;height:44px}.carousel-controls{grid-template-columns:auto 1fr auto;gap:8px}.carousel-count{grid-column:1/-1;text-align:right}}

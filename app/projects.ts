@@ -19,6 +19,8 @@ export const projects: Project[] = [
  ]},
  {slug:'campus-transit', title:'Campus Transit', kind:'Frontend prototype', status:'Simulation', summary:'A simulated shuttle tracker with separate student, driver and admin views.', stack:'React / TypeScript / Leaflet / Recharts', detail:'The browser updates simulated buses from sample routes every second using shared React state. React Leaflet renders the maps, with OpenStreetMap tiles for students and drivers and CARTO tiles for admins.', note:'Prototype only. No live fleet feed or backend sync.', repo:'campus-transit', shots:[
   {file:'campus-transit', alt:'Student portal showing live shuttle positions on a map, route list and upcoming stops', w:1000, h:625},
+  {file:'campus-transit-driver', alt:'Driver interface showing the next stop, the route map with the bus on it, seats taken and the report, stop and resume controls', w:1000, h:625},
+  {file:'campus-transit-admin', alt:'Admin dashboard showing active bus, occupancy and alert counts above the fleet status table', w:1000, h:625},
  ]},
  {slug:'student-db-manager', title:'Student database manager', kind:'Desktop application', status:'Local application', summary:'A Python desktop app for school records, grades and attendance.', stack:'Python / Tkinter / Microsoft Access / pyodbc / pandas', detail:'The student view presents marks and attendance. Teachers can enter records and review class performance.', repo:'student-db-manager', shots:[]},
 ];
