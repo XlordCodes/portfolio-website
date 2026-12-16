@@ -1,5 +1,5 @@
 export const about = [
- 'I am in my final year of a B.Tech in AI and Data Science, in Chennai. I build backend systems and applied machine learning projects, and I like finishing the whole piece: the API, the database, and the interface someone actually uses.',
+ 'I am in my final year of a B.Tech in AI and Data Science. I build backend systems and applied machine learning projects, and I like finishing the whole piece: the API, the database, and the interface someone actually uses.',
  'Python for the back end and the models, TypeScript for what people touch. The projects below are the ones I have taken far enough to show.',
 ];
 
