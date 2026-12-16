@@ -11,3 +11,9 @@
 .desk-about dl{margin:0;display:grid;gap:8px}
 .desk-about dt{font:600 .72rem var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#1b5fc1}
 .desk-about dd{margin:2px 0 0;font-size:.95rem}
+
+.desk-fly{position:absolute;left:8%;top:20%;z-index:106;width:34px;height:34px;padding:0;border:0;background:none;cursor:crosshair;animation:desk-fly-wander 26s linear infinite}
+.desk-fly svg{display:block;width:26px;height:26px;margin:4px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.desk-fly:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@keyframes desk-fly-wander{0%{left:8%;top:20%}12%{left:34%;top:12%}25%{left:52%;top:38%}38%{left:70%;top:22%}50%{left:84%;top:52%}62%{left:58%;top:70%}75%{left:36%;top:58%}88%{left:14%;top:74%}100%{left:8%;top:20%}}
+@media(prefers-reduced-motion:reduce){.desk-fly{display:none}}
