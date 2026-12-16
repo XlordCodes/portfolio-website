@@ -5,3 +5,9 @@
 .desk-icon span{max-width:100%;overflow-wrap:normal;text-wrap:balance}.desk-titlebar,.desk-controls,.desk-menu,.desk-status{font-family:var(--sans)}.desk-status span{font-variant-numeric:tabular-nums}
 
 .desk-shot{display:block;width:100%;height:auto;border:1px solid #141414;background:#fff;margin:0 0 14px}.desk-gags{margin-top:16px;border-top:1px solid #b9b9b4;padding-top:10px}.desk-gags p{margin:0 0 6px}.desk-gags ul{list-style:none;margin:0;padding:0;font-size:.92rem}.desk-gags li{padding:1px 0}.desk-gags li.is-unknown{color:#5a5a57}
+
+.desk-about{margin:0 0 14px;border-top:1px solid #b9b9b4;padding-top:10px}
+.desk-about>p{margin:0 0 6px}
+.desk-about dl{margin:0;display:grid;gap:8px}
+.desk-about dt{font:600 .72rem var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#1b5fc1}
+.desk-about dd{margin:2px 0 0;font-size:.95rem}
