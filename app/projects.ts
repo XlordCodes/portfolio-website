@@ -1,6 +1,6 @@
 export const profile = {name:'Syed Muksid Ali B', email:'syedsma2525@gmail.com', github:'https://github.com/XlordCodes', linkedin:'https://www.linkedin.com/in/syedmuksid/'};
 export type Shot = {file:string;alt:string;w:number;h:number};
-export type Project = {slug:string;title:string;kind:string;status:string;summary:string;stack:string;detail:string;note?:string;repo?:string;metric?:string;shots:Shot[]};
+export type Project = {slug:string;title:string;kind:string;status:string;summary:string;stack:string;detail:string;note?:string;repo?:string;live?:string;metric?:string;shots:Shot[]};
 export const projects: Project[] = [
  {slug:'northstar-crm', title:'Northstar CRM', kind:'Backend systems', status:'Application', summary:'A CRM backend for contacts, customer messages and campaign delivery.', stack:'Python / FastAPI / PostgreSQL / Celery / Redis', detail:'The repository separates API requests from background jobs. It uses PostgreSQL for CRM records, Redis and Celery for work queues, and a React dashboard for the operator.', shots:[
   {file:'northstar-receivables', alt:'Finance screen showing the receivables summary and the invoice table', w:1000, h:625},
@@ -21,6 +21,18 @@ export const projects: Project[] = [
   {file:'campus-transit', alt:'Student portal showing live shuttle positions on a map, route list and upcoming stops', w:1000, h:625},
   {file:'campus-transit-driver', alt:'Driver interface showing the next stop, the route map with the bus on it, seats taken and the report, stop and resume controls', w:1000, h:625},
   {file:'campus-transit-admin', alt:'Admin dashboard showing active bus, occupancy and alert counts above the fleet status table', w:1000, h:625},
+ ]},
+ {slug:'career-rpg', title:'Career RPG', kind:'Front-end product', status:'In progress', summary:'A career roadmap played as a game: modules, XP, a skill board and a readiness simulator.', stack:'Next.js / React / TypeScript / Tailwind CSS / Radix UI', detail:'You pick a target role and an experience level, and the app lays out a curriculum on a timeline. Each module carries a briefing, an assignment and a quiz, and pays experience points when it is finished. Skills live on a board you drag between backlog, in progress, review and mastered. The career simulator compares those skills against the role you are aiming at and draws both on one radar chart, so the gap is a shape instead of a paragraph.', repo:'career-rpg', live:'https://v0-career-rpg-frontend.vercel.app', shots:[
+  {file:'career-rpg-roadmap', alt:'Roadmap screen with the modules on a timeline, each marked critical, expert or optional', w:1000, h:625},
+  {file:'career-rpg-module', alt:'Module page for Neural Networks Fundamentals with its briefing tab and learning resources', w:1000, h:625},
+  {file:'career-rpg-kanban', alt:'Mission Control board with skill cards in backlog, in progress, review and mastered columns', w:1000, h:625},
+  {file:'career-rpg-simulator', alt:'Career simulator comparing current and required skills for a senior AI engineer on a radar chart', w:1000, h:625},
+ ]},
+ {slug:'baite', title:'bAIte', kind:'Mobile interface', status:'In progress', summary:'An AI course built as a phone game: five units, a streak, a codex and a question on every concept.', stack:'React / TypeScript / Vite / Tailwind CSS', detail:'Each unit hangs its lessons on a tilted orbit. The ring is drawn with CSS 3D transforms, and every node is counter-rotated so its label stays upright while its depth sets the size and the brightness. A lesson is a concept card, a slider you drag to feel a parameter, and a question you have to answer before you can continue. The codex keeps the vocabulary of the course in categories, with learned and locked entries side by side.', repo:'bAIte', shots:[
+  {file:'baite-journey', alt:'Journey screen with the unit selector, the streak and experience counters, and the lesson orbit around a start node', w:1000, h:625},
+  {file:'baite-lesson', alt:'Lesson screen with the temperature slider and a three-answer question about hallucinations', w:1000, h:625},
+  {file:'baite-codex', alt:'Codex screen listing glossary terms by category, with locked entries below the learned ones', w:1000, h:625},
+  {file:'baite-profile', alt:'Profile screen with the streak, terms mastered, accuracy and units cleared above an export button', w:1000, h:625},
  ]},
  {slug:'student-db-manager', title:'Student database manager', kind:'Desktop application', status:'Local application', summary:'A Python desktop app for school records, grades and attendance.', stack:'Python / Tkinter / Microsoft Access / pyodbc / pandas', detail:'The student view presents marks and attendance. Teachers can enter records and review class performance.', repo:'student-db-manager', shots:[]},
 ];

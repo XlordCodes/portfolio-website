@@ -16,5 +16,5 @@ export default async function Project({params}:Params){
  {p.shots.length === 1 && <section className="case-shots" aria-label="Screenshots">{p.shots.map(s=><figure key={s.file}><img src={shotUrl(`${s.file}-full.webp`)} alt={s.alt} width={s.w} height={s.h} loading="lazy" decoding="async"/></figure>)}</section>}
  <section className="case-section"><h2>What it does</h2><p>{p.detail}</p></section>
  {'note' in p && <section className="case-section"><h2>Project notes</h2><p>{p.note}</p></section>}
- <div className="footer"><Link href="/classic">← All projects</Link>{'repo' in p ? <a href={`https://github.com/XlordCodes/${p.repo}`}>View source <span aria-hidden>↗</span></a> : <span className="mono">Source not public</span>}</div></main>;
+ <div className="footer"><Link href="/classic">← All projects</Link><div className="contacts">{'live' in p && <a href={p.live}>Open the app <span aria-hidden>↗</span></a>}{'repo' in p ? <a href={`https://github.com/XlordCodes/${p.repo}`}>View source <span aria-hidden>↗</span></a> : <span className="mono">Source not public</span>}</div></div></main>;
 }
